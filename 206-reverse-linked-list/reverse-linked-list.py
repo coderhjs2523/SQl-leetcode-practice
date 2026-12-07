@@ -17,5 +17,5 @@ class Solution(object):
             new_node.next = new_head
             new_head = new_node
             temp = temp.next
-        
+    
         return new_head
