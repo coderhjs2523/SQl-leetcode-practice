@@ -18,4 +18,4 @@ class Solution(object):
             new_head = new_node
             temp = temp.next
         
-        return new_node
+        return new_head
