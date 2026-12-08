@@ -13,7 +13,7 @@ class Solution(object):
 
         temp2 = head
 
-        for i in range(size/2):
+        for i in range(size//2):
             temp2 = temp2.next
         
         return temp2
