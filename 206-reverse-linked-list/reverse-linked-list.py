@@ -6,8 +6,8 @@
 class Solution(object):
     def reverseList(self, head):
 
-        if head == None:
-            return None
+        # if head == None:
+        #     return None
 
         # new_head = None
         # temp = head
