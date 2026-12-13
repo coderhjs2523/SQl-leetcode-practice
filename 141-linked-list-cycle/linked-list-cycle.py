@@ -8,13 +8,12 @@ class Solution(object):
     def hasCycle(self, head):
         
         check = set()
-        check.add(head)
         temp = head
 
         while temp:
-            if temp.next in check:
+            if temp in check:
                 return True
-            check.add(temp.next)
+            check.add(temp)
             temp = temp.next
         
         return False
