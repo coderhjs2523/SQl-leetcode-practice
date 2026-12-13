@@ -6,11 +6,8 @@
 class Solution(object):
     def deleteDuplicates(self, head):
         
-        if head == None:
-            return None
-
         temp = head
-        while temp != None and temp.next != None:
+        while temp and temp.next:
             if temp.val == temp.next.val:
                 temp.next = temp.next.next
             else:
