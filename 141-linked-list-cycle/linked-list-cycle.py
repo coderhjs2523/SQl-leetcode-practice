@@ -7,14 +7,11 @@
 class Solution(object):
     def hasCycle(self, head):
         
-        if head == None:
-            return False
-        
         check = set()
         check.add(head)
         temp = head
 
-        while temp != None:
+        while temp:
             if temp.next in check:
                 return True
             check.add(temp.next)
