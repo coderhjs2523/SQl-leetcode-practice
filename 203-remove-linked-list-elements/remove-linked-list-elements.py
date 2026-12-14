@@ -9,12 +9,12 @@ class Solution(object):
         if head == None:
             return None
 
-        while head != None and head.val == val:
+        while head and head.val == val:
             head = head.next
 
         temp = head
 
-        while temp != None and temp.next != None:
+        while temp and temp.next:
             if temp.next.val == val:
                 temp.next = temp.next.next
             else:
