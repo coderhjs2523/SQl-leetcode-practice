@@ -6,14 +6,28 @@
 
 class Solution(object):
     def hasCycle(self, head):
-        
-        check = set()
-        temp = head
 
-        while temp:
-            if temp in check:
+#Approach 1
+        # check = set()
+        # temp = head
+
+        # while temp:
+        #     if temp in check:
+        #         return True
+        #     check.add(temp)
+        #     temp = temp.next
+        
+        # return False
+
+#Approach 2
+        slow = head
+        fast = head
+
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+
+            if slow == fast:
                 return True
-            check.add(temp)
-            temp = temp.next
         
         return False
