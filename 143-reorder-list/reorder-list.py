@@ -5,6 +5,9 @@
 #         self.next = next
 class Solution(object):
     def reorderList(self, head):
+
+        if not head or not head.next:
+            return head
         
         slow = head
         fast = head
