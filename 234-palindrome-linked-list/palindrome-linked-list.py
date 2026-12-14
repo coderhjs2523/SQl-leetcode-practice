@@ -26,20 +26,53 @@ class Solution(object):
 
 # approach 2
 
-        arr = []
-        temp = head
+        # arr = []
+        # temp = head
 
-        while temp != None:
-            arr.append(temp.val)
-            temp = temp.next
+        # while temp:
+        #     arr.append(temp.val)
+        #     temp = temp.next
         
-        start = 0
-        end = len(arr)-1
+        # start = 0
+        # end = len(arr)-1
 
-        while start < end:
-            if arr[start] != arr[end]:
+        # while start < end:
+        #     if arr[start] != arr[end]:
+        #         return False
+        #     start += 1
+        #     end -= 1
+        
+        # return True
+
+# Appproach 3
+
+        slow = head
+        fast = head
+
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+
+        # Skip middle node for odd-length lists
+        if fast:
+            slow = slow.next
+
+        prev = None
+        curr = slow
+
+        while curr:
+            next_p = curr.next
+            curr.next = prev
+            prev = curr
+            curr = next_p
+        
+        first = head
+        second = prev
+
+        while second:
+            if first.val != second.val:
                 return False
-            start += 1
-            end -= 1
+            first = first.next
+            second = second.next
         
         return True
