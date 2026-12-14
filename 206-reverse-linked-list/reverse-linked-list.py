@@ -24,10 +24,10 @@ class Solution(object):
         curr = head
         next = None
 
-        while curr != None:
+        while curr:
             next = curr.next
             curr.next = prev
             prev = curr
             curr = next
-        head = prev
-        return head
+
+        return prev
