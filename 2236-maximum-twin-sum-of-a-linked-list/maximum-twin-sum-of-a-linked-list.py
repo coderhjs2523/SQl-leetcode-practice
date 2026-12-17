@@ -16,7 +16,7 @@ class Solution(object):
         n = len(temp_list)
         ans = 0
 
-        for i in range(n):
+        for i in range(n//2):
             twin_index = n - 1 - i
             ans = max(ans, temp_list[i] + temp_list[twin_index])
 
