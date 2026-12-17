@@ -3,63 +3,30 @@
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
+
 class Solution(object):
     def addTwoNumbers(self, l1, l2):
 
-        temp1 = l1
-        temp2 = l2
-        new_head = None
+        new_head = ListNode(0)
+        curr = new_head
         carry = 0
-        curr = None
 
-        while temp1 and temp2:
-            total = temp1.val + temp2.val + carry
+        while l1 or l2 or carry:
+
+            val1 = l1.val if l1 else 0
+            val2 = l2.val if l2 else 0
+
+            total = val1 + val2 + carry
             add_num = total % 10
-            carry = total / 10
-            
-            new_node = ListNode(add_num)
-            
-            if not new_head:
-                new_head = new_node
-            else:
-                curr.next = new_node
-            curr = new_node
+            carry = total // 10
 
-            temp1 = temp1.next
-            temp2 = temp2.next
-        
-        while temp1:
-            total = temp1.val + carry
-            add_num = total % 10
-            carry = total / 10
-            
-            new_node = ListNode(add_num)
-            
-            if not new_head:
-                new_head = new_node
-            else:
-                curr.next = new_node
-            curr = new_node
+            curr.next = ListNode(add_num)
+            curr = curr.next
 
-            temp1 = temp1.next
+            if l1:
+                l1 = l1.next
 
-        while temp2:
-            total = temp2.val + carry
-            add_num = total % 10
-            carry = total / 10
-            
-            new_node = ListNode(add_num)
-            
-            if not new_head:
-                new_head = new_node
-            else:
-                curr.next = new_node
-            curr = new_node
+            if l2:
+                l2 = l2.next
 
-            temp2 = temp2.next
-        
-        if carry != 0:
-            new_node = ListNode(carry)
-            curr.next = new_node
-
-        return new_head
+        return new_head.next
