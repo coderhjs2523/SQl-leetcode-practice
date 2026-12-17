@@ -7,8 +7,8 @@
 class Solution(object):
     def addTwoNumbers(self, l1, l2):
 
-        new_head = ListNode(0)
-        curr = new_head
+        new_head = None
+        curr = None
         carry = 0
 
         while l1 or l2 or carry:
@@ -20,8 +20,12 @@ class Solution(object):
             add_num = total % 10
             carry = total // 10
 
-            curr.next = ListNode(add_num)
-            curr = curr.next
+            if not new_head:
+                new_head = ListNode(add_num)
+                curr = new_head
+            else:
+                curr.next = ListNode(add_num)
+                curr = curr.next
 
             if l1:
                 l1 = l1.next
@@ -29,4 +33,4 @@ class Solution(object):
             if l2:
                 l2 = l2.next
 
-        return new_head.next
+        return new_head
