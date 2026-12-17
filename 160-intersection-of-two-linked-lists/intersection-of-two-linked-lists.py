@@ -9,27 +9,16 @@ class Solution(object):
         
         check = set()
         temp1 = headA
-        temp2 = headB
         
-        while temp1 or temp2:
-
-            if temp1:
-                check.add(temp1)
-
-            if temp2 in check:
-                return temp2
-            
-            if temp1:
-                temp1 = temp1.next
-            
-            if temp2:
-                temp2 = temp2.next
+        while temp1:
+            check.add(temp1)
+            temp1 = temp1.next
 
         temp2 = headB
+
         while temp2:
             if temp2 in check:
                 return temp2
-            
             temp2 = temp2.next
 
         return None
