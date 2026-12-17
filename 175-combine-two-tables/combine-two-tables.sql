@@ -1,3 +1,8 @@
+-- SELECT P.firstName, P.lastName, A.city, A.state 
+-- FROM Person P 
+-- LEFT JOIN Address A ON P.personId = A.personId;
+
+
 SELECT P.firstName, P.lastName, A.city, A.state
 FROM Person P
-LEFT JOIN Address A ON P.personId = A.personId;
+LEFT JOIN Address A ON P.personId = A.personId
