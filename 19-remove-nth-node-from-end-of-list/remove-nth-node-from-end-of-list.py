@@ -5,7 +5,8 @@
 #         self.next = next
 class Solution(object):
     def removeNthFromEnd(self, head, n):
-        
+
+#Approach 1
         # size = 0
         # temp = head
 
@@ -24,7 +25,7 @@ class Solution(object):
         # curr.next = curr.next.next
         # return head
 
-
+#Approach 2
         dummy = ListNode(0)
         dummy.next = head
 
