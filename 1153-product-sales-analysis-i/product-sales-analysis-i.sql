@@ -1,3 +1,3 @@
-SELECT P.product_name, S.year, S.price 
-FROM Product P
-JOIN Sales S ON P.product_id = S.product_id;
+SELECT P.product_name, S.year, S.price
+FROM Sales S
+JOIN Product P ON S.product_id = P.product_id;
