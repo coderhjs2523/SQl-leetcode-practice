@@ -6,11 +6,15 @@
 
 class Solution(object):
     def deleteNode(self, node):
+#Approach 1    
+        # prev = None
+        # while node.next:
+        #     node.val = node.next.val
+        #     prev = node
+        #     node = node.next
         
-        prev = None
-        while node.next:
-            node.val = node.next.val
-            prev = node
-            node = node.next
-        
-        prev.next = None
+        # prev.next = None
+
+#Approach 2
+        node.val = node.next.val
+        node.next = node.next.next
