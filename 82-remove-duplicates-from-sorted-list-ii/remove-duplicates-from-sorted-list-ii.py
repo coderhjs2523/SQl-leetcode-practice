@@ -5,31 +5,58 @@
 #         self.next = next
 class Solution(object):
     def deleteDuplicates(self, head):
-        map = {}
-        temp = head
+
+#Approach 1
+        # map = {}
+        # temp = head
+        # while temp:
+        #     if temp.val in map:
+        #         map[temp.val] += 1
+        #     else:
+        #         map[temp.val] = 1
+
+        #     temp = temp.next
+
+        # temp = head
+        # new_head = None
+        # curr = None
+
+        # while temp:
+        #     if map[temp.val] == 1:
+        #         if not new_head:
+        #             new_head = temp
+        #         else:
+        #             curr.next = temp
+        #         curr = temp
+
+        #     temp = temp.next
+
+        # if curr:
+        #     curr.next = None
+
+        # return new_head
+
+#Approach 2
+
+        temp =  head
+        prev = None
+
         while temp:
-            if temp.val in map:
-                map[temp.val] += 1
-            else:
-                map[temp.val] = 1
 
-            temp = temp.next
+            if temp.next and temp.val == temp.next.val:
 
-        temp = head
-        new_head = None
-        curr = None
+                while temp.next and temp.val == temp.next.val:
+                    temp = temp.next
 
-        while temp:
-            if map[temp.val] == 1:
-                if not new_head:
-                    new_head = temp
+                if not prev:
+                    head = temp.next
+
                 else:
-                    curr.next = temp
-                curr = temp
+                    prev.next = temp.next
 
+            else:
+                prev = temp
+            
             temp = temp.next
 
-        if curr:
-            curr.next = None
-            
-        return new_head
+        return head
